@@ -24,6 +24,35 @@ jobs:
           npm ci
           npm run check
 
+  check-rust:
+    name: Rust clippy + tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+          components: clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri
+          key: windows-x86_64-msvc
+
+      # CLAUDE.md требует clippy + test перед сдачей — держим это в CI, а не
+      # только в голове разработчика. Пока без `-D warnings`: сначала надо
+      # увидеть реальный baseline предупреждений.
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets
+
+      - name: Tests
+        run: cargo test --workspace
+
   build-windows:
     name: Build (${{ matrix.profile }}, portable)
     runs-on: windows-latest

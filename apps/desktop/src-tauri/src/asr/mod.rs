@@ -141,6 +141,7 @@ mod tests {
             extract_sec: 8.0,
             transcribe_sec: 72.0,
             total_sec: 152.0,
+            ..Default::default()
         };
         let s = t.summary_ru();
         assert!(s.contains("метаданные"));
