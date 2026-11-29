@@ -47,8 +47,23 @@ jobs:
       # CLAUDE.md требует clippy + test перед сдачей — держим это в CI, а не
       # только в голове разработчика. Пока без `-D warnings`: сначала надо
       # увидеть реальный baseline предупреждений.
+      #
+      # `tauri-build` в build-script'е проверяет `frontendDist` (`../dist`),
+      # а `dist/` в git не лежит — без него сборка падает до clippy.
+      - name: Prepare frontend dist
+        run: mkdir -p apps/desktop/dist
+
       - name: Clippy
-        run: cargo clippy --workspace --all-targets
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo clippy --workspace --all-targets 2>&1 | tee cargo-clippy.log
+          status=$?
+          if [ "$status" -ne 0 ]; then
+            grep -E "^(error(\[|:)|  -->)" -A2 cargo-clippy.log | head -30 \
+              | sed 's/^/::error::/' || true
+          fi
+          exit $status
 
       - name: Tests
         shell: bash
