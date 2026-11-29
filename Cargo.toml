@@ -45,7 +45,7 @@ tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
 # ONNX / ASR (sherpa-onnx — native C, static linking)
-sherpa-onnx = { version = "1.13.2", default-features = false, features = ["static"] }
+sherpa-onnx = { version = "2.0.3", default-features = false, features = ["static"] }
 
 # HTTP client для скачивания моделей с GitHub Releases + yt-dlp/ffmpeg auto-install.
 reqwest = { version = "0.13", default-features = false, features = ["rustls"] }

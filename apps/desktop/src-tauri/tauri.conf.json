@@ -40,8 +40,8 @@
     "active": true,
     "targets": "all",
     "category": "Productivity",
-    "shortDescription": "Voxxov: portable voice-to-text using GigaAM-V3 (sherpa-onnx)",
-    "longDescription": "Скачивает видео через yt-dlp, извлекает аудио через ffmpeg, распознаёт речь локально через GigaAM-V3 (ONNX RNN-T).",
+    "shortDescription": "Voxxov: portable voice-to-text using GigaAM-V4 (sherpa-onnx)",
+    "longDescription": "Скачивает видео через yt-dlp, извлекает аудио через ffmpeg, распознаёт речь локально через GigaAM-V4 (ONNX RNN-T, ru+en).",
     "publisher": "Voxxov",
     "copyright": "GPL-3.0-only",
     "icon": [

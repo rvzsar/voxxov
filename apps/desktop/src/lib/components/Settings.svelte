@@ -41,7 +41,7 @@
     if (dl.maxHeight !== 0 && (dl.maxHeight < 144 || dl.maxHeight > 4320)) {
       e['dl.maxHeight'] = '0 (откл) или 144..4320';
     }
-    // GigaAM-V3 и SileroVad работают только на 16 кГц; другой sample rate
+    // GigaAM-V4 и SileroVad работают только на 16 кГц; другой sample rate
     // либо крашит C-код sherpa, либо даёт мусор.
     if (asr.sampleRate !== 16000) {
       e['asr.sampleRate'] = 'GigaAM работает только на 16000 Гц';
@@ -185,14 +185,14 @@
   </section>
 
   <section>
-    <h3>ASR (GigaAM-V3)</h3>
+    <h3>ASR (GigaAM-V4)</h3>
     <div class="grid">
       <label class="full">Папка модели (пусто = <code>&lt;exe_dir&gt;/models</code>, авто-скачивание)
         <div class="row">
           <input
             type="text"
             value={asr.modelDir}
-            placeholder="C:\models\gigaam-v3  или  cmd:gigaam-cli --foo"
+            placeholder="C:\models\gigaam-v4  или  cmd:gigaam-cli --foo"
             title={asr.modelDir || 'Пусто: модель будет скачана автоматически'}
             oninput={(e) => updateAsr({ modelDir: (e.currentTarget as HTMLInputElement).value })}
           />
@@ -203,7 +203,7 @@
         <input
           type="number" min="16000" max="16000" step="1000"
           value={asr.sampleRate}
-          title="GigaAM-V3 и SileroVad работают только на 16000 Гц — поле зафиксировано"
+          title="GigaAM-V4 и SileroVad работают только на 16000 Гц — поле зафиксировано"
           aria-invalid={!!errors['asr.sampleRate']}
           oninput={() => updateAsr({ sampleRate: 16000 })}
         />

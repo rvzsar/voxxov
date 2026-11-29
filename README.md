@@ -1,6 +1,6 @@
 # Voxxov
 
-Портативное Windows-приложение: скачивание видео (yt-dlp), извлечение аудио (ffmpeg), офлайн-распознавание русской речи (GigaAM-V3 через sherpa-onnx), экспорт в TXT / SRT / JSON.
+Портативное Windows-приложение: скачивание видео (yt-dlp), извлечение аудио (ffmpeg), офлайн-распознавание речи (GigaAM-V4 через sherpa-onnx, русский и английский), экспорт в TXT / SRT / JSON.
 
 Название — игра слов на собственную тему: **VOX** (лат. «голос») и его зеркальное отражение **XOV**.
 
@@ -35,7 +35,7 @@ URL или локальный файл
   → ffmpeg            16 кГц mono WAV
   → SileroVAD         речевые сегменты (стриминг, фид 64 мс)
   → склейка           чанки 15–22 с (те же константы, что в GigaAM segment_audio_file)
-  → GigaAM-V3         e2e_rnnt, INT8, sherpa-onnx
+  → GigaAM-V4         e2e_rnnt, INT8, sherpa-onnx (ru + en)
   → TXT / SRT / JSON
 ```
 
@@ -60,7 +60,7 @@ URL или локальный файл
 Положите `.exe` в любую доступную для записи папку и запустите — установщик
 и права администратора не нужны.
 
-При первом запуске скачиваются yt-dlp/ffmpeg и модель (~330 МБ) в `bin/` и
+При первом запуске скачиваются yt-dlp/ffmpeg и модель (~240 МБ) в `bin/` и
 `models/` рядом с `.exe`. Дальше приложение работает офлайн.
 
 **Из исходников (для разработки):**
@@ -122,7 +122,7 @@ voxxov.exe
 │   ├── config.toml
 │   ├── logs/app.log
 │   └── jobs/<job_id>/   ← видео, audio.wav, transcript.{txt,srt,json}, bench.json
-├── models/              ← GigaAM-V3 + silero_vad.onnx (авто-скачиваются)
+├── models/              ← GigaAM-V4 + silero_vad.onnx (авто-скачиваются)
 └── bin/                 ← yt-dlp.exe, ffmpeg.exe (авто-скачиваются)
 ```
 
@@ -152,7 +152,7 @@ voxxov.exe
 Приложение: **GPL-3.0-only** — см. [LICENSE](./LICENSE).
 
 Сторонние компоненты:
-- [GigaAM](https://github.com/salute-developers/GigaAM) (Сбер) — MIT; файлы модели скачиваются из релиза `model-gigaam-v3` репозитория [amidexe/govorun-lite](https://github.com/amidexe/govorun-lite)
+- [GigaAM](https://github.com/salute-developers/GigaAM) (Сбер) — MIT; ONNX-файлы модели скачиваются из официального экспорта k2-fsa под sherpa-onnx: [sherpa-onnx-nemo-transducer-punct-giga-am-v4-ru-en-2026-11-28](https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-punct-giga-am-v4-ru-en-2026-11-28)
 - [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) — Apache-2.0; `silero_vad.onnx` — из его официальных релизов
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp) — Unlicense
 - [BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds) — GPL

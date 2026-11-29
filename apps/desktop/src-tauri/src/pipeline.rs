@@ -19,6 +19,7 @@ async fn ensure_asr_model(state: &AppState, job_id: &str) -> AppResult<PathBuf> 
         return Ok(PathBuf::from(user_dir));
     }
     let dir = models::default_model_dir();
+    models::remove_legacy(&dir);
     let status = models::check_status(&dir);
     if status.missing.is_empty() {
         return Ok(dir);
@@ -26,9 +27,9 @@ async fn ensure_asr_model(state: &AppState, job_id: &str) -> AppResult<PathBuf> 
     state.log_line(
         job_id,
         format!(
-            "ASR: downloading {} file(s) (~{} MB) from GitHub release {}",
+            "ASR: downloading {} file(s) (~{} MB) from Hugging Face: {}",
             status.missing.len(),
-            status.missing.iter().map(|m| m.size.max(0)).sum::<u64>() / 1_000_000,
+            models::expected_bytes(&status.missing) / 1_000_000,
             status.release_tag
         ),
     );

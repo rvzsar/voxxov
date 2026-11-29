@@ -1,6 +1,6 @@
 # Voxxov
 
-Portable Windows desktop app: download a video (yt-dlp), extract audio (ffmpeg), transcribe Russian speech offline (GigaAM-V3 via sherpa-onnx), export to TXT / SRT / JSON.
+Portable Windows desktop app: download a video (yt-dlp), extract audio (ffmpeg), transcribe speech offline (GigaAM-V4 via sherpa-onnx, Russian and English), export to TXT / SRT / JSON.
 
 The name is a palindrome of its own theme: **VOX** (Latin for "voice") and its mirror **XOV**.
 
@@ -35,7 +35,7 @@ URL or local file
   → ffmpeg            16 kHz mono WAV
   → SileroVAD         speech segments (streaming, 64 ms feed)
   → merge             chunks of 15–22 s (same constants as GigaAM segment_audio_file)
-  → GigaAM-V3         e2e_rnnt, INT8, sherpa-onnx
+  → GigaAM-V4         e2e_rnnt, INT8, sherpa-onnx (ru + en)
   → TXT / SRT / JSON
 ```
 
@@ -60,7 +60,7 @@ URL or local file
 Drop the `.exe` into any writable folder and run it — no installer, no
 admin rights.
 
-On first run, yt-dlp/ffmpeg and the model (~330 MB) are downloaded into
+On first run, yt-dlp/ffmpeg and the model (~240 MB) are downloaded into
 `bin/` and `models/` next to the `.exe`. Subsequent runs work offline.
 
 **From source (development):**
@@ -122,7 +122,7 @@ voxxov.exe
 │   ├── config.toml
 │   ├── logs/app.log
 │   └── jobs/<job_id>/   ← video, audio.wav, transcript.{txt,srt,json}, bench.json
-├── models/              ← GigaAM-V3 + silero_vad.onnx (auto-downloaded)
+├── models/              ← GigaAM-V4 + silero_vad.onnx (auto-downloaded)
 └── bin/                 ← yt-dlp.exe, ffmpeg.exe (auto-downloaded)
 ```
 
@@ -152,7 +152,7 @@ audio duration).
 App: **GPL-3.0-only** — see [LICENSE](./LICENSE).
 
 Third-party components:
-- [GigaAM](https://github.com/salute-developers/GigaAM) (Sber) — MIT; model files are downloaded from the `model-gigaam-v3` release of [amidexe/govorun-lite](https://github.com/amidexe/govorun-lite)
+- [GigaAM](https://github.com/salute-developers/GigaAM) (Sber) — MIT; model ONNX files are downloaded from the official k2-fsa export for sherpa-onnx: [sherpa-onnx-nemo-transducer-punct-giga-am-v4-ru-en-2026-11-28](https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-punct-giga-am-v4-ru-en-2026-11-28)
 - [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) — Apache-2.0; `silero_vad.onnx` from its official releases
 - [yt-dlp](https://github.com/yt-dlp/yt-dlp) — Unlicense
 - [BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds) — GPL

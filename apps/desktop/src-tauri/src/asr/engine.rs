@@ -127,14 +127,14 @@ pub async fn transcribe(
             config.model_config.tokens = Some(tokens.to_string_lossy().into_owned());
             config.model_config.num_threads = num_threads as i32;
             config.model_config.provider = Some(provider.to_string());
-            // GigaAM-V3 — NeMo-стиль transducer (так использует ekhodzitsky/gigastt
-            // с sherpa-onnx 1.13). Без этого поля sherpa-onnx не знает, что это NeMo,
-            // и подаёт raw samples в энкодер, рассчитанный на mel-фичи.
+            // GigaAM — NeMo-стиль transducer. Без этого поля sherpa-onnx не
+            // знает, что это NeMo, и подаёт raw samples в энкодер, рассчитанный
+            // на mel-фичи. Параметры фич (64 mel, 20 мс окно / 10 мс шаг) sherpa
+            // берёт из метаданных графа (`is_giga_am`), поэтому feature_dim ниже
+            // — только документация; на результат он не влияет.
             config.model_config.model_type = Some("nemo_transducer".to_string());
-            // GigaAM-V3 RNN-T обучен на 80-мерных fbank-фичах с 25ms окном /
-            // 10ms шагом. Задаём явно.
             config.feat_config.sample_rate = sample_rate;
-            config.feat_config.feature_dim = 80;
+            config.feat_config.feature_dim = 64;
 
             // beam > 1 → modified_beam_search; beam == 1 → дефолт (greedy_search).
             let beam = beam_size.clamp(1, 64);
@@ -169,6 +169,8 @@ pub async fn transcribe(
                     tokens: Vec::new(),
                     timestamps: None,
                     durations: None,
+                    lang: String::new(),
+                    lang_probs: Vec::new(),
                 });
             };
             let mut assembler = ChunkAssembler::new(sample_rate as u32);
@@ -287,6 +289,8 @@ pub async fn transcribe(
                 } else {
                     Some(acc.durations)
                 },
+                lang: String::new(),
+                lang_probs: Vec::new(),
             })
         })
         .await

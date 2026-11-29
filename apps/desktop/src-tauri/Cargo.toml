@@ -1,6 +1,6 @@
 [package]
 name = "voxxov"
-description = "Voxxov: portable voice-to-text desktop app using GigaAM-V3 (sherpa-onnx)"
+description = "Voxxov: portable voice-to-text desktop app using GigaAM-V4 (sherpa-onnx)"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
