@@ -59,12 +59,6 @@ jobs:
           set -o pipefail
           cargo clippy --workspace --all-targets 2>&1 | tee cargo-clippy.log
           status=$?
-          if [ "$status" -ne 0 ]; then
-            grep -E "^(error(\[|:)|  -->)" -A2 cargo-clippy.log | head -30 \
-              | sed 's/^/::error::/' || true
-            # Fallback: хвост лога целиком — формат ошибки может быть любым.
-            tail -25 cargo-clippy.log | sed 's/^/::error::clippy-tail /' || true
-          fi
           exit $status
 
       - name: Tests
@@ -75,13 +69,24 @@ jobs:
           set -o pipefail
           cargo test --workspace 2>&1 | tee cargo-test.log
           status=$?
-          if [ "$status" -ne 0 ]; then
-            # Аннотации видны на странице прогона без логина: показывают, что именно упало.
-            grep -E "^(test .* FAILED|failures:|error(\[|:))" -A2 cargo-test.log | head -30 \
-              | sed 's/^/::error::/' || true
-            tail -25 cargo-test.log | sed 's/^/::error::test-tail /' || true
-          fi
           exit $status
+
+      # Логи job'а требуют логина, а summary рендерится на странице прогона —
+      # выкладываем туда хвосты обоих логов, даже если предыдущие шаги упали.
+      - name: Diagnostics
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo '### clippy log (tail)'
+            echo '```'
+            tail -40 cargo-clippy.log 2>/dev/null || echo '(no log)'
+            echo '```'
+            echo '### test log (tail)'
+            echo '```'
+            tail -40 cargo-test.log 2>/dev/null || echo '(no log)'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
   build-windows:
     name: Build (${{ matrix.profile }}, portable)
