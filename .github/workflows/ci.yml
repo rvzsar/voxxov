@@ -48,10 +48,20 @@ jobs:
       # только в голове разработчика. Пока без `-D warnings`: сначала надо
       # увидеть реальный baseline предупреждений.
       #
-      # `tauri-build` в build-script'е проверяет `frontendDist` (`../dist`),
-      # а `dist/` в git не лежит — без него сборка падает до clippy.
-      - name: Prepare frontend dist
-        run: mkdir -p apps/desktop/dist
+      # `tauri::generate_context!()` — proc-macro: она встраивает `frontendDist`
+      # (`../dist`) на этапе компиляции, а `dist/` в git не лежит. Без реальной
+      # сборки фронтенда падает вся crate, ещё до clippy.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+
+      - name: Build frontend
+        working-directory: apps/desktop
+        run: |
+          npm ci
+          npm run build
 
       - name: Clippy
         shell: bash
