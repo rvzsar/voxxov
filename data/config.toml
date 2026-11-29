@@ -11,7 +11,7 @@ retries = 3
 overwrite = false
 
 [asr]
-modelDir = 'C:\dev\gigaam\models'
+modelDir = ""
 sampleRate = 16000
 language = "ru"
 device = "cpu"
