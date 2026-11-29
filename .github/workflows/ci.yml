@@ -69,6 +69,8 @@ jobs:
 
       - name: Tests
         shell: bash
+        env:
+          RUST_BACKTRACE: "1"
         run: |
           set -o pipefail
           cargo test --workspace 2>&1 | tee cargo-test.log
@@ -77,6 +79,7 @@ jobs:
             # Аннотации видны на странице прогона без логина: показывают, что именно упало.
             grep -E "^(test .* FAILED|failures:|error(\[|:))" -A2 cargo-test.log | head -30 \
               | sed 's/^/::error::/' || true
+            tail -25 cargo-test.log | sed 's/^/::error::test-tail /' || true
           fi
           exit $status
 
