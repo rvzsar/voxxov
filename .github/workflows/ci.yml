@@ -51,7 +51,17 @@ jobs:
         run: cargo clippy --workspace --all-targets
 
       - name: Tests
-        run: cargo test --workspace
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo test --workspace 2>&1 | tee cargo-test.log
+          status=$?
+          if [ "$status" -ne 0 ]; then
+            # Аннотации видны на странице прогона без логина: показывают, что именно упало.
+            grep -E "^(test .* FAILED|failures:|error(\[|:))" -A2 cargo-test.log | head -30 \
+              | sed 's/^/::error::/' || true
+          fi
+          exit $status
 
   build-windows:
     name: Build (${{ matrix.profile }}, portable)
